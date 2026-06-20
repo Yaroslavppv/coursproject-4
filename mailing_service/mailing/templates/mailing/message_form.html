@@ -1,0 +1,22 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Создание шаблона сообщения{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-3 text-secondary">📝 Шаблон сообщения</h2>
+        <p class="text-muted">Создайте тему и текст письма. Этот шаблон можно будет многократно использовать в любых рассылках.</p>
+        <hr>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="mt-4 pt-2 border-top">
+                <button type="submit" class="btn btn-success px-4">Сохранить шаблон</button>
+                <a href="{% url 'mailing:message_list' %}" class="btn btn-secondary px-4 ms-2">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

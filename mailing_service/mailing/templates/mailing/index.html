@@ -1,0 +1,71 @@
+{% extends 'mailing/base.html' %}
+
+{% load cache %}
+
+{% block title %}Главная — Сервис рассылок{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-secondary">Панель мониторинга сервиса рассылок</h1>
+<p class="lead text-muted">Добро пожаловать! Ниже представлены ключевые показатели системы на текущий момент.</p>
+
+{% cache 60 status_block %}
+<h2 class="h4 mt-5 mb-3 text-dark">Текущее состояние</h2>
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100 bg-body-tertiary border-light shadow-sm">
+            <div class="card-body">
+                <div class="display-5 fw-bold text-dark mb-1">{{ total_mailings }}</div>
+                <div class="text-muted small text-uppercase">Всего рассылок</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100 bg-success-subtle border-success-subtle shadow-sm">
+            <div class="card-body">
+                <div class="display-5 fw-bold text-success mb-1">{{ active_mailings }}</div>
+                <div class="text-success small text-uppercase">Активные рассылки</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100 bg-body-tertiary border-light shadow-sm">
+            <div class="card-body">
+                <div class="display-5 fw-bold text-dark mb-1">{{ total_recipients }}</div>
+                <div class="text-muted small text-uppercase">Получатели в базе</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endcache %}
+
+{% cache 60 reports_block %}
+<h2 class="h4 mb-3 text-dark">Отчет по отправкам (Статистика)</h2>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-center h-100 bg-info-subtle border-info-subtle shadow-sm">
+            <div class="card-body">
+                <div class="display-5 fw-bold text-primary mb-1">{{ total_sent_messages }}</div>
+                <div class="text-primary small text-uppercase">Отправлено сообщений</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100 bg-info-subtle border-info-subtle shadow-sm">
+            <div class="card-body">
+                <div class="display-5 fw-bold text-primary mb-1">{{ successful_attempts }}</div>
+                <div class="text-primary small text-uppercase">Успешные попытки</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100 bg-danger-subtle border-danger-subtle shadow-sm">
+            <div class="card-body">
+                <div class="display-5 fw-bold text-danger mb-1">{{ failed_attempts }}</div>
+                <div class="text-danger small text-uppercase">Неуспешные попытки</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endcache %}
+
+{% endblock %}
