@@ -1,0 +1,67 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Список рассылок{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 text-secondary">Управление рассылками</h1>
+    {% if not request.user.is_staff and not is_manager %}
+        <a href="{% url 'mailing:mailing_create' %}" class="btn btn-success">+ Создать рассылку</a>
+    {% endif %}
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle shadow-sm bg-white rounded">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col" style="width: 80px;">ID</th>
+                <th scope="col">Сообщение (Тема)</th>
+                <th scope="col">Начало</th>
+                <th scope="col">Окончание</th>
+                <th scope="col">Статус</th>
+                <th scope="col">Владелец</th>
+                <th scope="col" style="width: 220px;">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for mailing in object_list %}
+            <tr>
+                <th scope="row">{{ mailing.id }}</th>
+                <td class="fw-bold">{{ mailing.message.subject }}</td>
+                <td>{{ mailing.start_time|date:"d.m.Y H:i" }}</td>
+                <td>{{ mailing.end_time|date:"d.m.Y H:i" }}</td>
+                <td>
+                    {% if mailing.is_blocked %}
+                        <span class="badge bg-danger">Заблокирована</span>
+                    {% else %}
+                        <span class="badge bg-success">{{ mailing.status }}</span>
+                    {% endif %}
+                </td>
+                <td class="text-muted small">{{ mailing.owner.email|default:"Не указан" }}</td>
+                <td>
+                    {% if request.user.is_staff or is_manager %}
+                        <form action="{% url 'mailing:toggle_mailing_block' mailing.id %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            {% if mailing.is_blocked %}
+                                <button type="submit" class="btn btn-sm btn-primary">Разблокировать</button>
+                            {% else %}
+                                <button type="submit" class="btn btn-sm btn-danger">Отключить</button>
+                            {% endif %}
+                        </form>
+                    {% else %}
+                        <div class="btn-group" role="group">
+                            <a href="{% url 'mailing:mailing_update' mailing.id %}" class="btn btn-sm btn-primary">Редактировать</a>
+                            <a href="{% url 'mailing:mailing_delete' mailing.id %}" class="btn btn-sm btn-danger">Удалить</a>
+                        </div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center py-4 text-muted">Рассылок пока нет.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

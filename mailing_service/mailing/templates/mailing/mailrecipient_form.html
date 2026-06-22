@@ -1,0 +1,22 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Добавление получателя{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-3 text-secondary">👥 Данные получателя (Клиента)</h2>
+        <p class="text-muted">Введите контактные данные человека для добавления в список рассылок.</p>
+        <hr>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="mt-4 pt-2 border-top">
+                <button type="submit" class="btn btn-success px-4">Сохранить клиента</button>
+                <a href="{% url 'mailing:recipient_list' %}" class="btn btn-secondary px-4 ms-2">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

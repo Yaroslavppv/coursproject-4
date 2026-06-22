@@ -1,0 +1,62 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Список пользователей{% endblock %}
+
+{% block content %}
+<h1>Пользователи сервиса</h1>
+<p>Ниже представлен список всех зарегистрированных клиентов. Менеджеры могут ограничивать им доступ к платформе.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Email (Логин)</th>
+            <th>Дата регистрации</th>
+            <th>Подтвержден</th>
+            <th>Статус аккаунта</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.date_joined|date:"d.m.Y" }}</td>
+            <td>
+                {% if user.is_verified %}
+                    <span style="color: green;">✔ Да</span>
+                {% else %}
+                    <span style="color: red;">❌ Нет</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if user.is_active %}
+                    <span class="badge badge-active">Активен</span>
+                {% else %}
+                    <span class="badge badge-blocked">Заблокирован</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not user.is_superuser %}
+                    <form action="{% url 'mailing:toggle_user_active' user.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        {% if user.is_active %}
+                            <button type="submit" class="btn btn-danger">Заблокировать</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-success">Разблокировать</button>
+                        {% endif %}
+                    </form>
+                {% else %}
+                    <span style="color: #7f8c8d;">Администратор</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align: center; color: #7f8c8d;">В системе нет зарегистрированных пользователей.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

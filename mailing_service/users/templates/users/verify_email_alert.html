@@ -1,0 +1,10 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<div class="text-center py-5">
+    <div class="display-1 text-warning mb-4">✉</div>
+    <h2 class="text-dark fw-bold">Доступ ограничен</h2>
+    <p class="lead text-muted mt-3">Вы успешно зарегистрировались, но ваш Email ещё не подтвержден.</p>
+    <p class="text-danger fw-bold">Пожалуйста, перейдите по ссылке из письма в вашем почтовом ящике, чтобы активировать аккаунт.</p>
+    <a href="{% url 'users:login' %}" class="btn btn-primary px-4 mt-3">Вернуться ко входу</a>
+</div>
+{% endblock %}

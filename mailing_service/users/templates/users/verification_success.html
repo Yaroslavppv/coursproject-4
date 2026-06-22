@@ -1,0 +1,8 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 40px 0;">
+    <h2 style="color: #2ecc71;">✔ Ваш Email успешно подтвержден!</h2>
+    <p>Спасибо за регистрацию. Теперь все функции сервиса рассылок полностью вам доступны.</p>
+    <a href="{% url 'users:login' %}" class="btn btn-primary" style="margin-top: 20px;">Перейти к авторизации</a>
+</div>
+{% endblock %}

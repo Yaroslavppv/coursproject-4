@@ -1,0 +1,53 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Вход — Сервис рассылок{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow border-0 rounded-3">
+            <div class="card-body p-4 p-sm-5">
+
+                <h2 class="card-title text-center fw-bold text-secondary mb-2">Вход в систему</h2>
+                <p class="text-center text-muted small mb-4">Авторизуйтесь для управления рассылками</p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted mb-1">{{ field.label }}</label>
+                            <input type="{{ field.field.widget.input_type }}"
+                                   name="{{ field.html_name }}"
+                                   class="form-control"
+                                   placeholder="{{ field.label }}">
+
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="text-end mb-3">
+                        <a href="{% url 'users:password_reset' %}" class="text-decoration-none small text-muted">Забыли пароль?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold text-uppercase shadow-sm">
+                        Войти
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center small">
+                    <span class="text-muted">Нет аккаунта?</span>
+                    <a href="{% url 'users:register' %}" class="text-decoration-none fw-bold ms-1">Зарегистрироваться</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

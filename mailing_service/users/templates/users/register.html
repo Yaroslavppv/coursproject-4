@@ -1,0 +1,57 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Регистрация — Сервис рассылок{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0 rounded-3">
+            <div class="card-body p-4 p-sm-5">
+
+                <h2 class="card-title text-center fw-bold text-secondary mb-2">Создать аккаунт</h2>
+                <p class="text-center text-muted small mb-4">Заполните поля ниже для регистрации в системе</p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted mb-1">{{ field.label }}</label>
+                            {{ field }}
+
+                            {% if field.help_text and field.name != 'password' and field.name != 'password' %}
+                                <div class="form-text text-muted custom-form-text">{{ field.help_text|safe }}</div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="alert alert-light border p-2 mb-4 small text-muted">
+                        <span class="fw-bold d-block mb-1">💡 Требования к безопасности:</span>
+                        • Пароль не должен быть слишком простым.<br>
+                        • Минимальная длина — 8 символов.<br>
+                        • Не может состоять только из цифр.
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold text-uppercase shadow-sm">
+                        Зарегистрироваться
+                    </button>
+                </form>
+
+                <hr class="my-4">
+
+                <div class="text-center small">
+                    <span class="text-muted">Уже зарегистрированы?</span>
+                    <a href="{% url 'users:login' %}" class="text-decoration-none fw-bold ms-1">Войти в систему</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
